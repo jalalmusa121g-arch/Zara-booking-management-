@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c35">
+  <title>SHORTLET BY ZARA | Booking Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">Z</div>
+        <div>
+          <h2>SHORTLET BY ZARA</h2>
+          <span>BOOKING MANAGEMENT</span>
+        </div>
+      </div>
+
+      <nav class="navigation">
+        <button class="nav-link active" data-page="dashboard">▦ Dashboard</button>
+        <button class="nav-link" data-page="new-booking">＋ New Reservation</button>
+        <button class="nav-link" data-page="bookings">▤ Guest Bookings</button>
+        <button class="nav-link" data-page="apartments">⌂ Apartment Listings</button>
+        <button class="nav-link" data-page="settings">⚙ Business Settings</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        Booking Manager
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <button class="menu-button" id="menuButton">☰</button>
+        <div>
+          <p class="top-label">SHORTLET BY ZARA</p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="top-date" id="todayDate"></div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="dashboard">
+
+        <div class="welcome">
+          <div>
+            <span class="eyebrow">BOOKING OVERVIEW</span>
+            <h1>Welcome back</h1>
+            <p>Manage reservations, payments and guest documents in one place.</p>
+          </div>
+          <button class="primary-button" data-go="new-booking">＋ Create Reservation</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>Total Bookings</span>
+            <strong id="totalBookings">0</strong>
+            <small>All guest reservations</small>
+          </div>
+          <div class="stat-card">
+            <span>Fully Paid</span>
+            <strong id="paidBookings">0</strong>
+            <small>Payment completed</small>
+          </div>
+          <div class="stat-card">
+            <span>Outstanding</span>
+            <strong id="outstandingBookings">0</strong>
+            <small>Awaiting balance</small>
+          </div>
+          <div class="stat-card">
+            <span>Apartment Listings</span>
+            <strong id="totalApartments">0</strong>
+            <small>Available saved listings</small>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Recent Bookings</h3>
+              <p>Your latest guest reservations</p>
+            </div>
+            <button class="text-button" data-go="bookings">View all</button>
+          </div>
+          <div id="recentBookings" class="empty-state">
+            <div class="empty-icon">▤</div>
+            <h3>No bookings yet</h3>
+            <p>Your reservations will appear here.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- NEW RESERVATION -->
+      <section class="page" id="new-booking">
+
+        <div class="section-intro">
+          <span class="eyebrow">GUEST MANAGEMENT</span>
+          <h1>Create Reservation</h1>
+          <p>Enter the guest and apartment details to prepare a reservation invoice.</p>
+        </div>
+
+        <form id="bookingForm">
+
+          <div class="form-panel">
+            <h3>01. Guest Information</h3>
+            <p class="form-description">Enter the customer's contact details.</p>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="guestName">Guest Full Name *</label>
+                <input id="guestName" required placeholder="Enter guest's full name">
+              </div>
+              <div class="field">
+                <label for="guestPhone">Guest Phone Number *</label>
+                <input id="guestPhone" required type="tel" placeholder="Enter phone number">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-panel">
+            <h3>02. Apartment Details</h3>
+            <p class="form-description">Choose a saved apartment listing.</p>
+
+            <div class="form-grid">
+              <div class="field full-field">
+                <label for="apartmentSelect">Apartment Listing *</label>
+                <select id="apartmentSelect" required>
+                  <option value="">Select an apartment</option>
+                </select>
+                <small class="field-note">Add your apartments under Apartment Listings first.</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-panel">
+            <h3>03. Reservation Schedule</h3>
+            <p class="form-description">Set the guest's arrival and departure dates.</p>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="checkInDate">Check-in Date *</label>
+                <input id="checkInDate" type="date" required>
+              </div>
+              <div class="field">
+                <label for="checkInTime">Check-in Time *</label>
+                <input id="checkInTime" type="time" value="13:00" required>
+              </div>
+              <div class="field">
+                <label for="checkOutDate">Check-out Date *</label>
+                <input id="checkOutDate" type="date" required>
+              </div>
+              <div class="field">
+                <label for="checkOutTime">Check-out Time *</label>
+                <input id="checkOutTime" type="time" value="12:00" required>
+              </div>
+              <div class="field">
+                <label>Number of Nights</label>
+                <input id="numberOfNights" readonly placeholder="Auto-calculated">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-panel">
+            <h3>04. Payment Information</h3>
+            <p class="form-description">Enter the accommodation cost and refundable caution fee.</p>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="accommodationFee">Accommodation Fee (₦) *</label>
+                <input id="accommodationFee" type="number" min="0" step="0.01" required placeholder="0">
+              </div>
+              <div class="field">
+                <label for="cautionFee">Refundable Caution Fee (₦)</label>
+                <input id="cautionFee" type="number" min="0" step="0.01" value="0">
+              </div>
+              <div class="field">
+                <label for="amountPaid">Amount Paid (₦) *</label>
+                <input id="amountPaid" type="number" min="0" step="0.01" required placeholder="Enter part payment">
+              </div>
+              <div class="field">
+                <label>Total Amount</label>
+                <input id="totalAmount" readonly placeholder="₦0">
+              </div>
+              <div class="field">
+                <label>Outstanding Balance</label>
+                <input id="outstandingBalance" readonly placeholder="₦0">
+              </div>
+            </div>
+            <div class="payment-note">
+              <strong>Payment reminder</strong>
+              <span>Outstanding balances must be settled before check-in.</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="reset" class="secondary-button">Clear Form</button>
+            <button type="submit" class="primary-button">Save Reservation & Create Invoice →</button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- GUEST BOOKINGS -->
+      <section class="page" id="bookings">
+
+        <div class="section-intro">
+          <span class="eyebrow">RESERVATION RECORDS</span>
+          <h1>Guest Bookings</h1>
+          <p>View guest reservations, track payments and prepare booking confirmations.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>All Reservations</h3>
+              <p>Manage your saved guest bookings.</p>
+            </div>
+            <input class="search-input" id="bookingSearch" placeholder="Search guest...">
+          </div>
+          <div id="allBookings" class="empty-state">
+            <div class="empty-icon">▤</div>
+            <h3>No reservations found</h3>
+            <p>Create a reservation to see it here.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- APARTMENTS -->
+      <section class="page" id="apartments">
+
+        <div class="section-intro">
+          <span class="eyebrow">PROPERTY MANAGEMENT</span>
+          <h1>Apartment Listings</h1>
+          <p>Save your apartments once and select them whenever you create a reservation.</p>
+        </div>
+
+        <div class="form-panel">
+          <h3>Add New Apartment</h3>
+          <p class="form-description">Enter the apartment details below.</p>
+
+          <form id="apartmentForm">
+            <div class="form-grid">
+              <div class="field">
+              
+              </div>
+              <div class="field">
+                <label for="apartmentType">Apartment Type *</label>
+                <select id="apartmentType" required>
+                  <option value="">Select type</option>
+                  <option>Studio Apartment</option>
+                  <option>1 Bedroom Apartment</option>
+                  <option>2 Bedroom Apartment</option>
+                  <option>3 Bedroom Apartment</option>
+                  <option>Duplex</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field full-field">
+                <label for="apartmentAddress">Full Apartment Address *</label>
+                <textarea id="apartmentAddress" required rows="3" placeholder="Enter the complete apartment address"></textarea>
+              </div>
+              <div class="field">
+                <label for="defaultPrice">Default Accommodation Fee (₦) *</label>
+                <input id="defaultPrice" type="number" min="0" required placeholder="0">
+              </div>
+              <div class="field">
+                <label for="defaultCaution">Default Caution Fee (₦)</label>
+                <input id="defaultCaution" type="number" min="0" value="0">
+              </div>
+              <div class="field full-field">
+                <label for="arrivalInstructions">Arrival / Reception Instructions</label>
+                <textarea id="arrivalInstructions" rows="3" placeholder="e.g. Submit your name at reception and mention Shortlet by Zara."></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="primary-button">＋ Save Apartment</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Saved Apartments</h3>
+              <p>Your registered properties</p>
+            </div>
+          </div>
+          <div id="apartmentList" class="empty-state">
+            <div class="empty-icon">⌂</div>
+            <h3>No apartments added</h3>
+            <p>Your apartment listings will appear here.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- BUSINESS SETTINGS -->
+      <section class="page" id="settings">
+
+        <div class="section-intro">
+          <span class="eyebrow">PREFERENCES</span>
+          <h1>Business Settings</h1>
+          <p>Manage the business information displayed on your documents.</p>
+        </div>
+
+        <div class="form-panel">
+          <h3>Business Information</h3>
+          <p class="form-description">These details will appear on your invoices and confirmations.</p>
+
+          <form id="settingsForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="businessName">Business Name</label>
+                <input id="businessName" value="SHORTLET BY ZARA">
+              </div>
+            
+              <div class="field full-field">
+                <label for="businessEmail">Business Email (Optional)</label>
+                <input id="businessEmail" type="email" placeholder="Enter business email">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="primary-button">Save Business Settings</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="form-panel rules-panel">
+          <h3>Booking Confirmation House Rules</h3>
+          <p class="form-description">These rules will appear on booking confirmations only.</p>
+          <ol>
+            <li>No smoking in the apartment.</li>
+            <li>No large gatherings.</li>
+            <li>No pets allowed.</li>
+            <li>Kindly adhere to the check-in and check-out times.</li>
+            <li>Return key / card before check-out.</li>
+            <li>No loud music or other activities that may disturb other residents.</li>
+            <li>Any guest that damages or spoils any apartment facilities will be charged for it.</li>
+          </ol>
+        </div>
+
+      </section>
+
+      <!-- DOCUMENT PREVIEW -->
+      <section class="page" id="document-page">
+        <div class="section-intro">
+          <span class="eyebrow">GUEST DOCUMENTS</span>
+          <h1 id="documentPageTitle">Reservation Invoice</h1>
+          <p id="documentPageDescription">Review the document before sharing it with your guest.</p>
+        </div>
+
+        <div class="document-actions">
+  <button class="secondary-button" id="backToBookings">← Back to Bookings</button>
+  <button class="secondary-button" id="downloadPDF">↓ Download PDF</button>
+  <button class="primary-button" id="shareDocument">↗ Share PDF</button>
+  <button id="copyDocument" hidden>Copy</button>
+<button id="printDocument" hidden>Print</button>
+</div>
+
+        <div id="documentPreview" class="document-preview"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+
+</html>
